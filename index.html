@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLV — Brand Identity 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --o: #FF5C1A;
+  --o2: #FF9500;
+  --o3: #FFD000;
+  --bg: #080808;
+  --bg2: #0f0f0f;
+  --bg3: #141414;
+  --line: rgba(255,255,255,0.06);
+  --txt: #f4f4f4;
+  --muted: #555;
+  --soft: #888;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── CUSTOM CURSOR ── */
+#cur {
+  position: fixed; top:0; left:0; z-index:9999;
+  width:8px; height:8px;
+  background: var(--o);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  transition: width .15s, height .15s, background .15s;
+  mix-blend-mode: screen;
+}
+#cur-ring {
+  position: fixed; top:0; left:0; z-index:9998;
+  width:40px; height:40px;
+  border: 1px solid rgba(255,92,26,0.5);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  pointer-events: none;
+  transition: transform .08s linear, width .3s, height .3s, border-color .3s;
+}
+body:has(a:hover) #cur, body:has(button:hover) #cur { width:0; height:0; }
+body:has(a:hover) #cur-ring, body:has(button:hover) #cur-ring {
+  width:64px; height:64px; border-color: var(--o);
+}
+
+/* ── NOISE OVERLAY ── */
+body::after {
+  content:'';
+  position: fixed; inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index:1000; opacity:.4;
+}
+
+/* ── SCROLL PROGRESS ── */
+#prog {
+  position: fixed; top:0; left:0; height:1px;
+  background: linear-gradient(90deg, var(--o), var(--o3));
+  z-index: 500; width:0%;
+  transition: width .05s linear;
+  box-shadow: 0 0 8px var(--o);
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:400;
+  padding: 0 48px;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(8,8,8,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px; letter-spacing: 4px;
+  color: #fff;
+  position: relative;
+}
+.nav-brand::after {
+  content: '';
+  position: absolute; bottom:-2px; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--o), var(--o2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.nav-brand:hover::after { transform: scaleX(1); }
+.nav-brand .v { color: var(--o); }
+
+.nav-links {
+  display: flex; gap:0; list-style:none;
+}
+.nav-link {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); padding: 8px 20px;
+  cursor: pointer; position: relative;
+  transition: color .3s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute; bottom:0; left:20px; right:20px; height:1px;
+  background: var(--o);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+}
+.nav-link:hover, .nav-link.active { color: var(--txt); }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+.nav-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; color: var(--o);
+  letter-spacing: 1px;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  position: relative; overflow: hidden;
+  padding: 100px 48px 60px;
+}
+
+.hero-bg {
+  position: absolute; inset:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 20% 50%, rgba(255,92,26,0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 30%, rgba(255,149,0,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(255,92,26,0.04) 0%, transparent 60%);
+  animation: bgShift 10s ease-in-out infinite alternate;
+}
+@keyframes bgShift {
+  0%   { opacity:.6; transform: scale(1); }
+  100% { opacity:1;  transform: scale(1.05); }
+}
+
+.hero-lines {
+  position: absolute; inset:0; overflow:hidden;
+}
+.hero-lines span {
+  position: absolute; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--line) 30%, var(--line) 70%, transparent);
+  animation: lineScan 6s linear infinite;
+  opacity:0;
+}
+.hero-lines span:nth-child(1) { top:20%; animation-delay:0s; }
+.hero-lines span:nth-child(2) { top:45%; animation-delay:2s; }
+.hero-lines span:nth-child(3) { top:70%; animation-delay:4s; }
+@keyframes lineScan {
+  0%   { opacity:0; transform:translateX(-100%); }
+  10%  { opacity:1; }
+  90%  { opacity:1; }
+  100% { opacity:0; transform:translateX(100%); }
+}
+
+/* floating orbs */
+.orb {
+  position: absolute; border-radius:50%;
+  filter: blur(80px); pointer-events:none;
+  animation: orbFloat 8s ease-in-out infinite alternate;
+}
+.orb-1 { width:320px; height:320px; background:rgba(255,92,26,0.12); top:10%; left:-5%; animation-duration:9s; }
+.orb-2 { width:200px; height:200px; background:rgba(255,149,0,0.08); top:60%; right:5%; animation-duration:11s; animation-delay:2s; }
+.orb-3 { width:150px; height:150px; background:rgba(255,208,0,0.06); bottom:20%; left:35%; animation-duration:7s; animation-delay:1s; }
+@keyframes orbFloat {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(20px,-30px) scale(1.1); }
+}
+
+.hero-content {
+  position: relative; z-index:2;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap:12px;
+  margin-bottom: 28px;
+  opacity:0; animation: slideInLeft .8s .2s forwards;
+}
+.hero-eyebrow-line {
+  width: 40px; height:1px; background: var(--o);
+}
+.hero-eyebrow-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--o);
+}
+.hero-eyebrow-badge {
+  padding: 3px 10px;
+  background: rgba(255,92,26,0.1);
+  border: 1px solid rgba(255,92,26,0.25);
+  border-radius: 3px;
+  font-family: 'Space Mono', monospace;
+  font-size: 9px; letter-spacing:3px; text-transform:uppercase;
+  color: var(--o);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(80px, 14vw, 180px);
+  line-height: .9;
+  letter-spacing: -2px;
+  color: #fff;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+.hero-title-row {
+  display: block; overflow: hidden;
+  opacity:0; animation: slideUp .9s forwards;
+}
+.hero-title-row:nth-child(1) { animation-delay: .35s; }
+.hero-title-row:nth-child(2) { animation-delay: .5s; }
+.hero-title .grd {
+  background: linear-gradient(135deg, var(--o) 0%, var(--o2) 50%, var(--o3) 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  position:relative;
+}
+
+.hero-sub {
+  font-size: 16px; font-weight:300; color: var(--soft);
+  line-height: 1.8; margin-top:20px; margin-bottom:36px;
+  max-width: 500px;
+  opacity:0; animation: slideInLeft .8s .7s forwards;
+}
+.hero-sub strong { color:#bbb; font-weight:500; }
+
+.hero-actions {
+  display: flex; gap:16px; align-items:center;
+  opacity:0; animation: fadeUp .7s .9s forwards;
+}
+.btn-main {
+  display: inline-flex; align-items:center; gap:10px;
+  padding: 14px 32px;
+  background: linear-gradient(135deg, var(--o), var(--o2));
+  color: #fff; font-family:'Outfit',sans-serif;
+  font-size:14px; font-weight:600;
+  border:none; border-radius:4px; cursor:pointer;
+  transition: transform .2s, box-shadow .2s, filter .2s;
+  box-shadow: 0 0 0 rgba(255,92,26,0);
+  position:relative; overflow:hidden;
+}
+.btn-main::before {
+  content:'';
+  position:absolute; inset:0;
+  background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+  transform: translateX(-100%);
+  transition: transform .4s cubic-bezier(.4,0,.2,1);
+}
+.btn-main:hover::before { transform: translateX(0); }
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(255,92,26,.4); filter:brightness(1.1); }
+.btn-ghost {
+  display: inline-flex; align-items:center; gap:8px;
+  padding: 14px 28px;
+  background: transparent; color: var(--soft);
+  border: 1px solid var(--line); border-radius:4px;
+  font-family:'Outfit',sans-serif; font-size:14px; font-weight:400;
+  cursor:pointer; transition: all .3s;
+}
+.btn-ghost:hover { color:#fff; border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.04); }
+.btn-arrow { font-size:18px; transition: transform .3s; }
+.btn-main:hover .btn-arrow, .btn-ghost:hover .btn-arrow { transform: translateX(4px); }
+
+.hero-right {
+  position: absolute; right:-20px; top:50%; transform:translateY(-50%);
+  opacity:0; animation: fadeIn 1.2s .8s forwards;
+}
+.hero-icon-wrap {
+  width: 180px; height:180px; border-radius:32px;
+  background: linear-gradient(145deg, rgba(255,92,26,0.15), rgba(255,149,0,0.06));
+  border: 1px solid rgba(255,92,26,0.2);
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+  animation: iconFloat 4s ease-in-out infinite;
+  box-shadow: 0 0 80px rgba(255,92,26,0.1), inset 0 1px 0 rgba(255,255,255,0.05);
+}
+@keyframes iconFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-12px) rotate(1deg); }
+}
+.hero-icon-wrap::before {
+  content:'';
+  position:absolute; inset:-1px; border-radius:33px;
+  background: linear-gradient(145deg, rgba(255,92,26,0.4), transparent 50%);
+  z-index:-1;
+}
+.hero-scroll {
+  position:absolute; bottom:40px; left:48px;
+  display:flex; align-items:center; gap:14px;
+  opacity:0; animation: fadeUp .6s 1.2s forwards;
+}
+.hero-scroll-line {
+  width:1px; height:50px;
+  background: linear-gradient(to bottom, var(--o), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse {
+  0%,100% { transform:scaleY(1); opacity:1; }
+  50%      { transform:scaleY(.7); opacity:.5; }
+}
+.hero-scroll-txt {
+  font-family:'Space Mono',monospace;
+  font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--muted);
+  writing-mode: vertical-lr; text-orientation:mixed;
+}
+
+/* ── MARQUEE ── */
+.marquee-wrap {
+  overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+  padding:16px 0; background: var(--bg2); position:relative; z-index:2;
+}
+.marquee-track {
+  display:flex; gap:0;
+  animation: marquee 22s linear infinite;
+  width: max-content;
+}
+.marquee-item {
+  display:inline-flex; align-items:center; gap:16px;
+  padding: 0 32px;
+  font-family:'Bebas Neue',sans-serif; font-size:14px;
+  letter-spacing:4px; color: var(--muted); white-space:nowrap;
+}
+.marquee-dot { width:5px; height:5px; background:var(--o); border-radius:50%; }
+@keyframes marquee { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* ── SECTIONS ── */
+.wrap { max-width:1000px; margin:0 auto; padding:100px 48px; }
+.wrap + .wrap { border-top:1px solid var(--line); }
+
+.sec-tag {
+  font-family:'Space Mono',monospace;
+  font-size:9px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--o); margin-bottom:16px;
+  display:flex; align-items:center; gap:14px;
+}
+.sec-tag::before {
+  content:''; width:28px; height:1px; background:var(--o);
+}
+.sec-h {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(44px,6vw,72px);
+  letter-spacing:-1px; line-height:.95;
+  color:#fff; margin-bottom:20px;
+}
+.sec-h .acc { color:var(--o); }
+.sec-body {
+  font-size:15px; line-height:1.9; color:var(--soft);
+  font-weight:300; max-width:680px;
+}
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal.vis { opacity:1; transform:translateY(0); }
+.reveal-left { opacity:0; transform:translateX(-40px); transition:opacity .7s ease, transform .7s ease; }
+.reveal-left.vis { opacity:1; transform:translateX(0); }
+
+/* ── IDENTITY GRID ── */
+.id-grid {
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:1px;
+  background: var(--line);
+  border:1px solid var(--line);
+  border-radius:12px; overflow:hidden;
+  margin-top:48px;
+}
+.id-cell {
+  background:var(--bg2);
+  padding:32px 28px;
+  transition:background .3s;
+  position:relative;
+}
+.id-cell::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at var(--mx,50%) var(--my,50%), rgba(255,92,26,0.05) 0%, transparent 65%);
+  opacity:0; transition:opacity .4s;
+}
+.id-cell:hover { background:var(--bg3); }
+.id-cell:hover::after { opacity:1; }
+.id-cell.span2 { grid-column:span 2; }
+.id-cell.span3 { grid-column:span 3; }
+.id-label {
+  font-family:'Space Mono',monospace;
+  font-size:8.5px; letter-spacing:4px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:14px;
+}
+.id-value {
+  font-size:15px; font-weight:500; color:#ccc; line-height:1.65;
+}
+.id-value.xl {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:52px; letter-spacing:-1px; line-height:1;
+  background:linear-gradient(135deg,var(--o),var(--o2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.id-value.lg {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:36px; letter-spacing:-.5px;
+  color:#fff;
+}
+.id-promise {
+  font-size:18px; font-weight:400; color:#bbb; line-height:1.7; max-width:600px;
+}
+
+/* ── CHARACTER SECTION ── */
+.char-list {
+  display:flex; flex-direction:column; gap:0;
+  margin-top:48px;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;
+}
+.char-item {
+  border-bottom:1px solid var(--line); overflow:hidden;
+}
+.char-item:last-child { border-bottom:none; }
+.char-head {
+  display:flex; align-items:center; gap:20px;
+  padding:24px 28px; cursor:pointer;
+  transition:background .25s; user-select:none;
+}
+.char-head:hover { background:rgba(255,255,255,.02); }
+.char-num {
+  font-family:'Space Mono',monospace;
+  font-size:11px; color:var(--o); width:24px; flex-shrink:0;
+}
+.char-icon { font-size:22px; width:32px; text-align:center; }
+.char-name {
+  flex:1; font-size:16px; font-weight:600; color:#ddd;
+  transition:color .25s;
+}
+.char-item.open .char-name { color:#fff; }
+.char-caret {
+  width:24px; height:24px;
+  display:flex; align-items:center; justify-content:center;
+  color:var(--muted); font-size:18px;
+  transition: transform .4s cubic-bezier(.4,0,.2,1), color .25s;
+}
+.char-item.open .char-caret { transform:rotate(45deg); color:var(--o); }
+.char-body {
+  max-height:0; overflow:hidden;
+  transition: max-height .45s cubic-bezier(.4,0,.2,1);
+}
+.char-inner {
+  padding:0 28px 24px 84px;
+  font-size:14px; color:var(--soft); line-height:1.85;
+}
+.char-item.open .char-body { max-height:200px; }
+
+/* ── STRENGTHS ── */
+.strengths-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  margin-top:48px;
+}
+.str-card {
+  background:var(--bg2); padding:36px 32px;
+  position:relative; overflow:hidden;
+  transition:background .3s;
+}
+.str-card:hover { background:var(--bg3); }
+.str-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg,var(--o),var(--o2));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.str-card:hover::before { transform:scaleX(1); }
+.str-n {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px; letter-spacing:-4px; line-height:1;
+  color:rgba(255,92,26,0.07);
+  position:absolute; top:12px; right:20px;
+  transition: color .3s;
+}
+.str-card:hover .str-n { color:rgba(255,92,26,0.12); }
+.str-title {
+  font-size:17px; font-weight:700; color:#d0d0d0;
+  margin-bottom:12px; line-height:1.3; position:relative;
+}
+.str-body {
+  font-size:13.5px; color:var(--soft); line-height:1.8; position:relative;
+}
+.str-body strong { color:var(--o); }
+
+/* ── STATS ── */
+.stats-row {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  margin-top:48px;
+}
+.stat {
+  background:var(--bg2); padding:32px 20px; text-align:center;
+  transition:background .3s;
+}
+.stat:hover { background:var(--bg3); }
+.stat-num {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:54px; letter-spacing:-2px; line-height:1;
+  background:linear-gradient(135deg,var(--o),var(--o2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  display:block; margin-bottom:8px;
+}
+.stat-label {
+  font-family:'Space Mono',monospace;
+  font-size:9px; letter-spacing:2.5px; text-transform:uppercase;
+  color:var(--muted); line-height:1.5;
+}
+
+/* ── PROMO CARDS ── */
+.promo-list {
+  display:flex; flex-direction:column; gap:0;
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  margin-top:48px;
+}
+.promo-card {
+  background:var(--bg2); padding:24px 28px;
+  display:flex; align-items:center; gap:20px;
+  border-bottom:1px solid var(--line);
+  transition:background .25s, transform .25s; cursor:default;
+  position:relative; overflow:hidden;
+}
+.promo-card:last-child { border-bottom:none; }
+.promo-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0; width:2px;
+  background:linear-gradient(to bottom, var(--o),var(--o2));
+  transform:scaleY(0); transform-origin:top;
+  transition:transform .3s cubic-bezier(.4,0,.2,1);
+}
+.promo-card:hover { background:var(--bg3); }
+.promo-card:hover::before { transform:scaleY(1); }
+.promo-n {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:20px; color:var(--o); width:28px; flex-shrink:0;
+}
+.promo-txt { font-size:14px; color:var(--soft); line-height:1.7; }
+.promo-tag {
+  margin-left:auto; font-family:'Space Mono',monospace;
+  font-size:9px; letter-spacing:2px; color:var(--muted);
+  flex-shrink:0; text-transform:uppercase;
+}
+
+/* ── VALUE PROPOSITION ── */
+.vp {
+  margin-top:48px;
+  background: linear-gradient(135deg, rgba(255,92,26,0.06), rgba(255,149,0,0.03));
+  border:1px solid rgba(255,92,26,0.18);
+  border-radius:12px; padding:48px 40px;
+  position:relative; overflow:hidden;
+  text-align:center;
+}
+.vp::before {
+  content:'';
+  position:absolute; top:-80px; left:50%; transform:translateX(-50%);
+  width:400px; height:400px;
+  background:radial-gradient(circle,rgba(255,92,26,0.08),transparent 70%);
+  pointer-events:none;
+}
+.vp-quote {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(28px,4vw,48px); letter-spacing:-.5px;
+  color:#fff; line-height:1.2; position:relative;
+  margin-bottom:16px;
+}
+.vp-quote .acc { color:var(--o); }
+.vp-sub { font-size:14px; color:var(--muted); letter-spacing:2px; text-transform:uppercase;
+  font-family:'Space Mono',monospace; }
+
+/* ── MANIFESTO ── */
+.manifesto {
+  margin-top:32px; padding:36px 40px;
+  border-left:2px solid var(--o);
+  background:var(--bg2);
+  border-radius:0 8px 8px 0;
+  position:relative;
+}
+.manifesto::before {
+  content:'"';
+  position:absolute; top:-20px; right:32px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:160px; line-height:1;
+  color:rgba(255,92,26,0.05); pointer-events:none;
+}
+.manifesto-quote {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(24px,3.5vw,42px); letter-spacing:-.5px;
+  color:#fff; line-height:1.2; margin-bottom:12px;
+}
+.manifesto-src {
+  font-family:'Space Mono',monospace;
+  font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  color:var(--o);
+}
+
+/* ── TEAM ── */
+.team-grid {
+  display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:1px; background:var(--line);
+  border:1px solid var(--line); border-radius:12px; overflow:hidden;
+  margin-top:48px;
+}
+.t-card {
+  background:var(--bg2); padding:28px 20px; text-align:center;
+  transition:background .3s; position:relative; overflow:hidden;
+  cursor:default;
+}
+.t-card:hover { background:var(--bg3); }
+.t-card::after {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg,transparent,var(--o),transparent);
+  transform:scaleX(0); transition:transform .4s;
+}
+.t-card:hover::after { transform:scaleX(1); }
+.t-av {
+  width:48px; height:48px; border-radius:50%;
+  background:linear-gradient(135deg,rgba(255,92,26,0.18),rgba(255,149,0,0.08));
+  border:1px solid rgba(255,92,26,0.2);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Bebas Neue',sans-serif; font-size:18px;
+  color:var(--o); margin:0 auto 14px;
+}
+.t-name { font-size:13px; font-weight:600; color:#ccc; margin-bottom:5px; line-height:1.3; }
+.t-nim {
+  font-family:'Space Mono',monospace;
+  font-size:9px; letter-spacing:1.5px; color:var(--muted);
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top:1px solid var(--line);
+  padding:32px 48px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--bg);
+}
+.ft-brand {
+  font-family:'Bebas Neue',sans-serif;
+  font-size:20px; letter-spacing:4px; color:#333;
+}
+.ft-brand span { color:var(--o); }
+.ft-copy {
+  font-family:'Space Mono',monospace;
+  font-size:10px; color:var(--muted); letter-spacing:1px;
+}
+
+/* ANIMATIONS */
+@keyframes slideUp {
+  from{opacity:0;transform:translateY(60px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes slideInLeft {
+  from{opacity:0;transform:translateX(-30px);}
+  to{opacity:1;transform:translateX(0);}
+}
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn {
+  from{opacity:0;} to{opacity:1;}
+}
+
+/* ── PARTICLES ── */
+#particles { position:fixed; inset:0; z-index:0; pointer-events:none; }
+
+@media(max-width:768px){
+  .strengths-grid,.id-grid{ grid-template-columns:1fr; }
+  .stats-row{ grid-template-columns:1fr 1fr; }
+  .hero-right { display:none; }
+  nav { padding:0 24px; }
+  .wrap { padding:72px 24px; }
+  .hero { padding:100px 24px 60px; }
+  .id-cell.span2,.id-cell.span3 { grid-column:span 1; }
+  .nav-links { display:none; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="prog"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">SOL<span class="v">V</span></div>
+  <ul class="nav-links">
+    <li class="nav-link active" onclick="goTo('#produk')">Produk</li>
+    <li class="nav-link" onclick="goTo('#identitas')">Identitas</li>
+    <li class="nav-link" onclick="goTo('#karakter')">Karakter</li>
+    <li class="nav-link" onclick="goTo('#keunggulan')">Keunggulan</li>
+    <li class="nav-link" onclick="goTo('#data')">Data</li>
+    <li class="nav-link" onclick="goTo('#tim')">Tim</li>
+  </ul>
+  <div class="nav-num">Brand Identity / 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="hero-lines">
+    <span></span><span></span><span></span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span class="hero-eyebrow-text">Brand Identity</span>
+      <span class="hero-eyebrow-badge">2026</span>
+    </div>
+
+    <div class="hero-title">
+      <span class="hero-title-row">SOL<span class="grd">V</span></span>
+    </div>
+
+    <div class="hero-sub">
+      Layanan jasa bantuan harian <strong>berbasis Bot Telegram</strong> untuk mahasiswa yang tinggal mandiri. Cepat, aman, transparan.
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-main" onclick="goTo('#produk')">
+        Lihat Identitas <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn-ghost" onclick="goTo('#tim')">
+        Tim Pengembang <span class="btn-arrow">↓</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-icon-wrap">
+      <svg width="72" height="100" viewBox="0 0 36 56" fill="none">
+        <path d="M23 2L5 30H18L13 54L33 22H20L23 2Z" fill="white" opacity=".9"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <div class="hero-scroll-txt">Scroll Down</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marq">
+    <div class="marquee-item"><div class="marquee-dot"></div>SOLV</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bot Telegram</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Jasa Harian</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Terpercaya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Harga Transparan</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Mitra Terverifikasi</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bantuan Serba Bisa</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>SOLV</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bot Telegram</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Jasa Harian</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Terpercaya</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Harga Transparan</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Mitra Terverifikasi</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Bantuan Serba Bisa</div>
+  </div>
+</div>
+
+<!-- PRODUK -->
+<div class="wrap reveal" id="produk">
+  <div class="sec-tag">01 — Tentang Produk</div>
+  <div class="sec-h">Apa itu<br><span class="acc">SOLV?</span></div>
+  <p class="sec-body">SOLV adalah layanan jasa bantuan harian berbasis Bot Telegram yang dirancang khusus untuk mahasiswa dan pekerja yang tinggal mandiri di kos, pondok, atau kontrakan. Lahir dari riset nyata terhadap penghuni kos yang selama ini bingung mencari bantuan terpercaya saat menghadapi masalah sehari-hari.</p>
+  <br>
+  <p class="sec-body">Cukup chat ke Bot Telegram, sebutkan kebutuhan, terima info harga sejak awal, dan mitra terverifikasi akan datang membantu. Tidak perlu download aplikasi baru, tidak ada biaya tersembunyi.</p>
+
+  <div class="manifesto reveal" style="margin-top:40px;">
+    <div class="manifesto-quote">"Masalah datang tiba-tiba.<br>Solusi harusnya juga begitu."</div>
+    <div class="manifesto-src">Brand Manifesto — SOLV 2026</div>
+  </div>
+</div>
+
+<!-- IDENTITAS -->
+<div class="wrap reveal" id="identitas">
+  <div class="sec-tag">02 — Identitas Merek</div>
+  <div class="sec-h">Siapa <span class="acc">SOLV</span><br>sebenarnya?</div>
+
+  <div class="id-grid">
+    <div class="id-cell span3">
+      <div class="id-label">Janji Merek</div>
+      <div class="id-promise">Menyelesaikan masalah harian dengan cepat, mudah, dan aman, dengan harga yang jelas tanpa harus merepotkan orang lain.</div>
+    </div>
+    <div class="id-cell">
+      <div class="id-label">Nama Merek</div>
+      <div class="id-value xl">SOLV</div>
+    </div>
+    <div class="id-cell">
+      <div class="id-label">Tagline</div>
+      <div class="id-value lg">Bantuan<br>Serba Bisa</div>
+    </div>
+    <div class="id-cell">
+      <div class="id-label">Platform</div>
+      <div class="id-value lg" style="font-size:22px;">Bot Telegram</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--muted);">Zero install required</div>
+    </div>
+    <div class="id-cell span2">
+      <div class="id-label">Tone of Voice</div>
+      <div class="id-value">Ramah &nbsp;·&nbsp; Santai &nbsp;·&nbsp; Cepat Tanggap &nbsp;·&nbsp; Mudah Dipahami</div>
+    </div>
+    <div class="id-cell">
+      <div class="id-label">Pesan Utama</div>
+      <div class="id-value">Masalah di tempat tinggal jadi lebih mudah selesai tanpa perlu repot mencari bantuan sendiri.</div>
+    </div>
+  </div>
+</div>
+
+<!-- KARAKTER -->
+<div class="wrap reveal" id="karakter">
+  <div class="sec-tag">03 — Karakter Merek</div>
+  <div class="sec-h">Nilai yang <span class="acc">SOLV</span><br>pegang teguh</div>
+  <p class="sec-body">Lima karakter inti yang membentuk kepribadian SOLV dalam setiap interaksi dengan pengguna.</p>
+
+  <div class="char-list">
+    <div class="char-item open">
+      <div class="char-head" onclick="toggleChar(this)">
+        <span class="char-num">01</span>
+        <span class="char-icon">⚡</span>
+        <span class="char-name">Responsif</span>
+        <span class="char-caret">+</span>
+      </div>
+      <div class="char-body">
+        <div class="char-inner">SOLV selalu siap dan cepat tanggap. Begitu ada permintaan masuk, sistem langsung bergerak tanpa jeda. Responsivitas bukan sekadar fitur, melainkan janji merek yang tidak boleh dilanggar.</div>
+      </div>
+    </div>
+    <div class="char-item">
+      <div class="char-head" onclick="toggleChar(this)">
+        <span class="char-num">02</span>
+        <span class="char-icon">🔒</span>
+        <span class="char-name">Terpercaya</span>
+        <span class="char-caret">+</span>
+      </div>
+      <div class="char-body">
+        <div class="char-inner">Setiap mitra yang bergabung telah melalui proses verifikasi ketat. Pengguna tidak perlu khawatir soal siapa yang akan datang membantu, karena SOLV menjamin keamanan dan profesionalisme setiap transaksi.</div>
+      </div>
+    </div>
+    <div class="char-item">
+      <div class="char-head" onclick="toggleChar(this)">
+        <span class="char-num">03</span>
+        <span class="char-icon">💡</span>
+        <span class="char-name">Sederhana</span>
+        <span class="char-caret">+</span>
+      </div>
+      <div class="char-body">
+        <div class="char-inner">Tidak ada proses yang rumit. Cukup dengan pesan teks di Telegram, pengguna sudah bisa memesan bantuan. SOLV percaya bahwa solusi terbaik adalah yang paling mudah digunakan oleh siapa saja.</div>
+      </div>
+    </div>
+    <div class="char-item">
+      <div class="char-head" onclick="toggleChar(this)">
+        <span class="char-num">04</span>
+        <span class="char-icon">💰</span>
+        <span class="char-name">Transparan</span>
+        <span class="char-caret">+</span>
+      </div>
+      <div class="char-body">
+        <div class="char-inner">Harga dikomunikasikan sejak awal sebelum pekerjaan dimulai. Tidak ada biaya tersembunyi, tidak ada kejutan di akhir. Kejujuran harga adalah fondasi kepercayaan pengguna terhadap SOLV.</div>
+      </div>
+    </div>
+    <div class="char-item">
+      <div class="char-head" onclick="toggleChar(this)">
+        <span class="char-num">05</span>
+        <span class="char-icon">🤝</span>
+        <span class="char-name">Humanis</span>
+        <span class="char-caret">+</span>
+      </div>
+      <div class="char-body">
+        <div class="char-inner">SOLV hadir bukan hanya sebagai layanan, tetapi sebagai teman yang bisa diandalkan. Setiap interaksi dibangun dengan kehangatan dan empati terhadap kondisi pengguna yang membutuhkan bantuan.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KEUNGGULAN -->
+<div class="wrap reveal" id="keunggulan">
+  <div class="sec-tag">04 — Keunggulan Kompetitif</div>
+  <div class="sec-h">Kenapa <span class="acc">SOLV</span><br>berbeda?</div>
+
+  <div class="strengths-grid">
+    <div class="str-card">
+      <div class="str-n">01</div>
+      <div class="str-title">Zero Friction Access</div>
+      <div class="str-body">Tidak perlu unduh aplikasi baru. SOLV bekerja sepenuhnya melalui <strong>Bot Telegram</strong> yang sudah ada di ponsel jutaan orang Indonesia.</div>
+    </div>
+    <div class="str-card">
+      <div class="str-n">02</div>
+      <div class="str-title">Harga Transparan di Awal</div>
+      <div class="str-body">Pengguna tahu berapa biayanya <strong>sebelum</strong> menyetujui. Model ini menghapus kekhawatiran terbesar dalam menggunakan jasa asing.</div>
+    </div>
+    <div class="str-card">
+      <div class="str-n">03</div>
+      <div class="str-title">Mitra Terverifikasi</div>
+      <div class="str-body">Setiap mitra melewati seleksi dan verifikasi ketat. Pengguna tidak perlu bertanya-tanya siapa yang akan <strong>datang ke pintu mereka</strong>.</div>
+    </div>
+    <div class="str-card">
+      <div class="str-n">04</div>
+      <div class="str-title">Layanan Serba Bisa</div>
+      <div class="str-body">Dari cuci baju, belanja, perbaikan listrik, hingga antar jemput dokumen — semua <strong>dalam satu platform</strong> yang sama.</div>
+    </div>
+  </div>
+
+  <div class="promo-list" style="margin-top:20px;">
+    <div class="promo-card">
+      <span class="promo-n">01</span>
+      <span class="promo-txt">Tidak ada biaya pendaftaran atau langganan — pengguna hanya membayar saat menggunakan jasa.</span>
+      <span class="promo-tag">Pay-as-go</span>
+    </div>
+    <div class="promo-card">
+      <span class="promo-n">02</span>
+      <span class="promo-txt">Konfirmasi order real-time langsung di Telegram tanpa perlu membuka aplikasi terpisah.</span>
+      <span class="promo-tag">Real-time</span>
+    </div>
+    <div class="promo-card">
+      <span class="promo-n">03</span>
+      <span class="promo-txt">Sistem rating dan ulasan setiap mitra memastikan kualitas layanan terus terjaga dan meningkat.</span>
+      <span class="promo-tag">Rated</span>
+    </div>
+    <div class="promo-card">
+      <span class="promo-n">04</span>
+      <span class="promo-txt">Dukungan pelanggan aktif yang siap membantu jika ada masalah dalam proses pemesanan.</span>
+      <span class="promo-tag">Support</span>
+    </div>
+  </div>
+</div>
+
+<!-- DATA -->
+<div class="wrap reveal" id="data">
+  <div class="sec-tag">05 — Data & Target</div>
+  <div class="sec-h">Angka di balik<br><span class="acc">SOLV</span></div>
+
+  <div class="stats-row">
+    <div class="stat">
+      <span class="stat-num">8M+</span>
+      <span class="stat-label">Mahasiswa<br>Indonesia</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">63%</span>
+      <span class="stat-label">Tinggal<br>Mandiri</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100M+</span>
+      <span class="stat-label">Pengguna<br>Telegram ID</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">&lt;5m</span>
+      <span class="stat-label">Waktu<br>Pemesanan</span>
+    </div>
+  </div>
+
+  <div class="vp">
+    <div class="vp-quote">Satu platform.<br><span class="acc">Semua masalah</span> teratasi.</div>
+    <div class="vp-sub">Value Proposition — SOLV 2026</div>
+  </div>
+</div>
+
+<!-- TIM -->
+<div class="wrap reveal" id="tim">
+  <div class="sec-tag">06 — Tim Pengembang</div>
+  <div class="sec-h">Orang-orang di<br>balik <span class="acc">SOLV</span></div>
+  <p class="sec-body">Kelompok 2 — Kelas A, yang merancang dan mengembangkan konsep brand SOLV dari nol.</p>
+
+  <div class="team-grid">
+    <div class="t-card">
+      <div class="t-av">A</div>
+      <div class="t-name">Anggota 1</div>
+      <div class="t-nim">NIM — 001</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">B</div>
+      <div class="t-name">Anggota 2</div>
+      <div class="t-nim">NIM — 002</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">C</div>
+      <div class="t-name">Anggota 3</div>
+      <div class="t-nim">NIM — 003</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">D</div>
+      <div class="t-name">Anggota 4</div>
+      <div class="t-nim">NIM — 004</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">E</div>
+      <div class="t-name">Anggota 5</div>
+      <div class="t-nim">NIM — 005</div>
+    </div>
+    <div class="t-card">
+      <div class="t-av">F</div>
+      <div class="t-name">Anggota 6</div>
+      <div class="t-nim">NIM — 006</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-brand">SOL<span>V</span></div>
+  <div class="ft-copy">© 2026 SOLV — Kelompok 2 Kelas A</div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cur = document.getElementById('cur');
+const ring = document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+(function animRing(){
+  rx += (mx-rx)*.12;
+  ry += (my-ry)*.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+// ── SCROLL PROGRESS ──
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', ()=>{
+  const pct = window.scrollY / (document.body.scrollHeight - innerHeight) * 100;
+  prog.style.width = Math.min(pct,100)+'%';
+});
+
+// ── NAV ACTIVE ──
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[onclick*="#${e.target.id}"]`);
+      if(active) active.classList.add('active');
+    }
+  });
+},{threshold:.4});
+sections.forEach(s=>{ if(s.id && s.id!=='home') obs.observe(s); });
+
+// ── GOTO ──
+function goTo(id){ document.querySelector(id).scrollIntoView({behavior:'smooth'}); }
+
+// ── REVEAL ON SCROLL ──
+const reveals = document.querySelectorAll('.reveal,.reveal-left');
+const revObs = new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{
+    if(e.isIntersecting){
+      setTimeout(()=>e.target.classList.add('vis'), 80);
+    }
+  });
+},{threshold:.1});
+reveals.forEach(r=>revObs.observe(r));
+
+// ── ACCORDION ──
+function toggleChar(head){
+  const item = head.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.char-item.open').forEach(x=>x.classList.remove('open'));
+  if(!isOpen) item.classList.add('open');
+}
+
+// ── TILE GLOW ──
+document.querySelectorAll('.id-cell').forEach(tile=>{
+  tile.addEventListener('mousemove',e=>{
+    const r=tile.getBoundingClientRect();
+    tile.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%');
+    tile.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%');
+  });
+});
+
+// ── PARTICLES ──
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W,H,particles=[];
+
+function resize(){
+  W=canvas.width=window.innerWidth;
+  H=canvas.height=window.innerHeight;
+}
+resize();
+window.addEventListener('resize',resize);
+
+function Particle(){
+  this.x = Math.random()*W;
+  this.y = Math.random()*H;
+  this.vx = (Math.random()-.5)*.25;
+  this.vy = (Math.random()-.5)*.25;
+  this.r = Math.random()*1.5+.3;
+  this.alpha = Math.random()*.4+.05;
+  this.color = Math.random()>.6 ? '255,92,26' : '255,149,0';
+}
+for(let i=0;i<80;i++) particles.push(new Particle());
+
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.color},${p.alpha})`;
+    ctx.fill();
+  });
+  // draw connections
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx=particles[i].x-particles[j].x;
+      const dy=particles[i].y-particles[j].y;
+      const dist=Math.sqrt(dx*dx+dy*dy);
+      if(dist<120){
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x,particles[i].y);
+        ctx.lineTo(particles[j].x,particles[j].y);
+        ctx.strokeStyle=`rgba(255,92,26,${.06*(1-dist/120)})`;
+        ctx.lineWidth=.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ── COUNTER ANIMATION ──
+function animCount(el, target, suffix=''){
+  let start=0; const dur=1800;
+  const step=timestamp=>{
+    if(!start) start=timestamp;
+    const prog=Math.min((timestamp-start)/dur,1);
+    const ease = 1-Math.pow(1-prog,3);
+    const val = Math.floor(ease*parseFloat(target));
+    el.textContent = val + suffix;
+    if(prog<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statsObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const nums = e.target.querySelectorAll('.stat-num');
+      nums.forEach(n=>{
+        const txt = n.textContent;
+        if(txt.includes('M+'))      animCount(n, txt, 'M+');
+        else if(txt.includes('%'))  animCount(n, txt, '%');
+        else if(txt.includes('<'))  { /* keep as is */ }
+        else animCount(n, txt);
+      });
+      statsObs.unobserve(e.target);
+    }
+  });
+},{threshold:.5});
+const statsRow = document.querySelector('.stats-row');
+if(statsRow) statsObs.observe(statsRow);
+</script>
+</body>
+</html>
